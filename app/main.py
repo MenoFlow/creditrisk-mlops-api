@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="🏦 Credit Risk Scoring API",
     description=(
-        "API MLOps pour l'évaluation du risque de crédit bancaire. "
+        "API MLOps pour l'évaluation du risque d'emprunt pour un crédit bancaire. "
         "Basée sur un modèle XGBoost entraîné sur le German Credit Dataset. "
         "Intègre le monitoring de Data Drift via Evidently AI."
     ),
