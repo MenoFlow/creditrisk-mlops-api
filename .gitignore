@@ -1,0 +1,45 @@
+# ── Git ──────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# ── Données (gérées par DVC) ──────────────────────────────────────────────────
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ── Modèles (gérés par DVC / MLflow) ──────────────────────────────────────────
+models/*.pkl
+models/*.onnx
+!models/.gitkeep
+
+# ── MLflow ────────────────────────────────────────────────────────────────────
+mlflow.db
+mlruns/
+
+# ── Rapports générés ──────────────────────────────────────────────────────────
+reports/*.html
+reports/*.png
+reports/*.json
+!reports/.gitkeep
+
+# ── Environnements ────────────────────────────────────────────────────────────
+.env
+*.env
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+*.log

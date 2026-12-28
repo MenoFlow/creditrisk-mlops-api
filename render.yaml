@@ -1,0 +1,24 @@
+# Suppose que fullstack/backend est la racine du dépôt envoyé à Render.
+services:
+  - type: web
+    name: creditrisk-mlops-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/creditrisk.db
+      - key: MODEL_PATH
+        value: models/model.pkl
+      - key: SCALER_PATH
+        value: models/scaler.pkl
+      - key: CORS_ORIGINS
+        value: http://localhost:3000
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"

@@ -1,0 +1,28 @@
+prepare:
+  test_size: 0.2
+  random_state: 42
+  data_path: data/raw/credit_train.csv
+  processed_path: data/processed/credit_processed.csv
+
+train:
+  model: xgboost              # Options: xgboost | random_forest | logistic_regression
+  n_estimators: 100
+  max_depth: 5
+  learning_rate: 0.05
+  scale_pos_weight: 3.5      # Ratio de déséquilibre (classe défaut minoritaire)
+  use_cost_matrix: true
+
+cost:
+  false_positive_cost: 1.0   # Coût refus client solvable (manque à gagner)
+  false_negative_cost: 5.0   # Coût prêt client défaillant (capital perdu)
+
+monitoring:
+  drift_threshold_psi: 0.25
+  drift_feature_ratio: 0.20  # 20% des features en drift => alerte
+  reference_data: data/raw/credit_train.csv
+  production_data: data/raw/credit_drifted.csv
+  report_path: reports/
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "credit-risk-scoring"

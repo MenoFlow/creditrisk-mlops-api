@@ -1,0 +1,57 @@
+stages:
+  prepare:
+    cmd: python src/data_prep.py
+    deps:
+      - src/data_prep.py
+      - data/raw/credit_train.csv
+    params:
+      - params.yaml:
+          - prepare
+    outs:
+      - data/processed/credit_processed.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/credit_processed.csv
+    params:
+      - params.yaml:
+          - train
+          - cost
+    outs:
+      - models/model.pkl
+      - models/scaler.pkl
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.pkl
+      - models/scaler.pkl
+      - data/processed/credit_processed.csv
+    outs:
+      - reports/confusion_matrix.png:
+          cache: false
+      - reports/roc_curve.png:
+          cache: false
+      - reports/shap_summary.png:
+          cache: false
+
+  monitor:
+    cmd: python src/drift_monitor.py
+    deps:
+      - src/drift_monitor.py
+      - data/raw/credit_train.csv
+      - data/raw/credit_drifted.csv
+    params:
+      - params.yaml:
+          - monitoring
+    outs:
+      - reports/data_drift_report.html:
+          cache: false
+      - reports/drift_metrics.json:
+          cache: false

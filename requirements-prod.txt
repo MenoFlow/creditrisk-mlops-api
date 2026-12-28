@@ -1,0 +1,18 @@
+# Mêmes versions pour la construction des artefacts et leur utilisation.
+# xgboost-cpu expose le module xgboost, sans dépendances CUDA.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+xgboost-cpu==3.0.5
+joblib==1.4.2
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.6
+pydantic-settings==2.7.1
+SQLAlchemy==2.0.38
+PyMySQL[rsa]==1.1.1
+alembic==1.14.1
+PyYAML==6.0.2
+# Monitoring à la demande ; pas d'import Evidently au démarrage.
+evidently==0.4.40

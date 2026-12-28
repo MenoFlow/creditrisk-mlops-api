@@ -1,0 +1,15 @@
+.env
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+mlflow.db
+mlruns
+data/processed/*.csv
+models/*.pkl
+
+*.db
+*.db-*
+.venv
+venv
