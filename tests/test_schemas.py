@@ -44,6 +44,7 @@ def test_alias_population():
     assert obj_alias.RADIO_TV == 1
     assert obj_alias.CO_APPLICANT == 1
 
+
 @pytest.mark.parametrize("field,value", [
     ("AGE", 18), ("AGE", 100),
     ("DURATION", 1), ("DURATION", 72),
@@ -59,8 +60,6 @@ def test_alias_population():
     ("NUM_DEPENDENTS", 1), ("NUM_DEPENDENTS", 2),
     ("NEW_CAR", 0), ("NEW_CAR", 1)
 ])
-
-
 def test_valid_boundaries(field, value):
     """Tester les bornes valides."""
     base = {
@@ -70,6 +69,7 @@ def test_valid_boundaries(field, value):
     }
     base[field] = value
     assert CreditRequest(**base)
+
 
 @pytest.mark.parametrize("field,value", [
     ("AGE", 17), ("AGE", 101),
@@ -81,8 +81,6 @@ def test_valid_boundaries(field, value):
     ("NEW_CAR", 2),
     ("RADIO_TV", -1)
 ])
-
-
 def test_invalid_boundaries(field, value):
     """Tester les bornes invalides."""
     base = {

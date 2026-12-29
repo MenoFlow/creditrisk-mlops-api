@@ -127,6 +127,7 @@ async def test_drift_report_endpoint_when_no_report():
             response = await client.get("/drift-report")
         assert response.status_code == 404
 
+
 @pytest.mark.anyio
 async def test_health_endpoint_details():
     """Vérifier le contenu précis de la réponse santé."""

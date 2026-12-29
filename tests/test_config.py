@@ -26,8 +26,6 @@ def test_default_values():
         ("   , ,  ", []),
     ],
 )
-
-
 def test_cors_origin_list(cors_origins, expected):
     s = Settings(_env_file=None, cors_origins=cors_origins)
     assert s.cors_origin_list == expected

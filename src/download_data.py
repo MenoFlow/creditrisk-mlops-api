@@ -61,5 +61,6 @@ def download_and_setup_data():
         writer.writerows(drifted_rows)
     print(f"⚠️ Données de crise (Drift) enregistrées dans : {drift_path}")
 
+
 if __name__ == "__main__":
     download_and_setup_data()
