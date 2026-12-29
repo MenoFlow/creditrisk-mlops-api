@@ -5,19 +5,20 @@
 > **Projet MLOps — Master 2 Intelligence Artificielle**  
 > Pipeline complet : DVC · Scikit-Learn · XGBoost · MLflow · FastAPI · Evidently AI · Docker · GitHub Actions
 
+> **Contributeur :** Zomahefa Ranaivo (`QA & Documentation Engineer`) — Amélioration de la robustesse des schémas Pydantic, documentation OpenAPI/Swagger, et enrichissement des tests unitaires d'intégration.
+
 ---
 
 ## 📊 Endpoints de l'API
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
-| `GET`   | `/health` | Statut de l'API et du modèle |
-| `POST`  | `/predict` | Prédiction du risque de crédit |
+| Méthode | Endpoint          | Description                             |
+| ------- | ----------------- | --------------------------------------- |
+| `GET`   | `/health`         | Statut de l'API et du modèle            |
+| `POST`  | `/predict`        | Prédiction du risque de crédit          |
 | `POST`  | `/evaluate-drift` | Déclenchement de l'analyse Evidently AI |
-| `GET`   | `/drift-report` | Rapport HTML interactif de drift |
-| `GET`   | `/metrics` | Métriques de performance du modèle |
-| `GET`   | `/drift-metrics` | Résultats JSON du dernier drift |
-
+| `GET`   | `/drift-report`   | Rapport HTML interactif de drift        |
+| `GET`   | `/metrics`        | Métriques de performance du modèle      |
+| `GET`   | `/drift-metrics`  | Résultats JSON du dernier drift         |
 
 ---
 
@@ -32,7 +33,6 @@ Données CSV → DVC → data_prep.py → train.py → MLflow
                                       ↓
                               GitHub Actions CI/CD → Docker → Déploiement
 ```
-
 
 ---
 
