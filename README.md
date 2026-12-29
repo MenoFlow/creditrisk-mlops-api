@@ -44,12 +44,12 @@ credit-risk-mlops/
 │   ├── main.py                    # API FastAPI
 │   └── schemas.py                 # Schémas Pydantic
 ├── tests/                         # Tests unitaires pytest
-│   ├── Dockerfile
-│   ├── docker-entrypoint.sh
-│   ├── requirements.txt
-│   ├── requirements-prod.txt
-│   ├── .env.example
-│   ├── render.yaml
-│   ├── alembic.ini
-│   ├── dvc.yaml
-└── └── params.yaml
+├── Dockerfile
+├── docker-entrypoint.sh
+├── requirements.txt
+├── requirements-prod.txt
+├── .env.example
+├── render.yaml
+├── alembic.ini
+├── dvc.yaml
+└── params.yaml
