@@ -44,7 +44,43 @@ class CreditRequest(BaseModel):
     TELEPHONE: int = Field(0, ge=0, le=1, description="Téléphone enregistré")
     FOREIGN: int = Field(0, ge=0, le=1, description="Travailleur étranger")
 
-    model_config = {"populate_by_name": True}
+    model_config = {
+        "populate_by_name": True,
+        "json_schema_extra": {
+            "example": {
+                "CHK_ACCT": 1,
+                "DURATION": 12,
+                "HISTORY": 2,
+                "NEW_CAR": 1,
+                "USED_CAR": 0,
+                "FURNITURE": 0,
+                "RADIO/TV": 0,
+                "EDUCATION": 0,
+                "RETRAINING": 0,
+                "AMOUNT": 3000.0,
+                "SAV_ACCT": 2,
+                "EMPLOYMENT": 3,
+                "INSTALL_RATE": 2,
+                "MALE_DIV": 0,
+                "MALE_SINGLE": 1,
+                "MALE_MAR_or_WID": 0,
+                "CO-APPLICANT": 0,
+                "GUARANTOR": 0,
+                "PRESENT_RESIDENT": 2,
+                "REAL_ESTATE": 0,
+                "PROP_UNKN_NONE": 0,
+                "AGE": 35,
+                "OTHER_INSTALL": 0,
+                "RENT": 0,
+                "OWN_RES": 1,
+                "NUM_CREDITS": 1,
+                "JOB": 2,
+                "NUM_DEPENDENTS": 1,
+                "TELEPHONE": 0,
+                "FOREIGN": 0,
+            }
+        },
+    }
 
 
 class CreditResponse(BaseModel):
