@@ -58,7 +58,7 @@ app = FastAPI(
         "Basée sur un modèle XGBoost entraîné sur le German Credit Dataset. "
         "Intègre le monitoring de Data Drift via Evidently AI."
     ),
-    version="1.1.0",
+    version=get_settings().app_version,
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
