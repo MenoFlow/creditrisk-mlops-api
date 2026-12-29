@@ -52,6 +52,7 @@ async def test_health_endpoint():
     assert response.status_code == 200
     data = response.json()
     assert "status" in data
+    assert "version" in data
     assert data["version"] == app.version
     assert "model_loaded" in data
 
