@@ -1,6 +1,5 @@
 """
 app/main.py
-------------
 PHASE 3 : API REST FastAPI pour le Credit Risk Scoring.
 Endpoints :
   GET  /health           → Statut de l'API et du modèle
@@ -25,14 +24,14 @@ from app.core.config import get_settings
 from app.routers.v1.api import router as v1_router
 from app.services.model_store import store
 
-# ── Configuration du logger ─────────────────────────────────────────────────
+# Configuration du logger
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
 )
 logger = logging.getLogger(__name__)
 
-# ── État global de l'application ─────────────────────────────────────────────
+# État global de l'application 
 predictor: CreditRiskPredictor | None = None
 
 
@@ -51,7 +50,7 @@ async def lifespan(app: FastAPI):
     predictor = None
 
 
-# ── Initialisation de l'app FastAPI ──────────────────────────────────────────
+# Initialisation de l'app FastAPI
 app = FastAPI(
     title="🏦 Credit Risk Scoring API",
     description=(
@@ -65,7 +64,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# ── CORS (frontend React) : origines explicites issues de CORS_ORIGINS ───────
+# CORS (frontend React) : origines explicites issues de CORS_ORIGINS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origin_list,
@@ -75,9 +74,8 @@ app.add_middleware(
 )
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ENDPOINT 1 : Health Check
-# ─────────────────────────────────────────────────────────────────────────────
+
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 def health_check():
     """Vérifie le statut de l'API et indique si le modèle est prêt à l'emploi."""
@@ -87,15 +85,13 @@ def health_check():
         model_type = type(predictor.model).__name__
     return {
         "status": "healthy" if model_loaded else "degraded",
-        "version": "1.0.0",
+        "version": app.version,
         "model_loaded": model_loaded,
         "model_type": model_type,
     }
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ENDPOINT 2 : Prédiction du Risque de Crédit
-# ─────────────────────────────────────────────────────────────────────────────
 @app.post("/predict", response_model=CreditResponse, tags=["Prediction"])
 def predict(request: CreditRequest):
     """
@@ -122,9 +118,7 @@ def predict(request: CreditRequest):
     return result
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ENDPOINT 3 : Déclenchement de l'Analyse de Drift
-# ─────────────────────────────────────────────────────────────────────────────
 @app.post("/evaluate-drift", response_model=DriftResponse, tags=["Monitoring"])
 def evaluate_drift():
     """
@@ -155,9 +149,7 @@ def evaluate_drift():
     return drift_metrics
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ENDPOINT 4 : Rapport HTML Evidently AI
-# ─────────────────────────────────────────────────────────────────────────────
 @app.get("/drift-report", tags=["Monitoring"])
 def get_drift_report():
     """Retourne le rapport HTML Evidently AI généré lors de la dernière analyse de drift."""
@@ -172,9 +164,7 @@ def get_drift_report():
     return HTMLResponse(content=html_content)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ENDPOINT 5 : Métriques du Modèle en Production
-# ─────────────────────────────────────────────────────────────────────────────
 @app.get("/metrics", tags=["Model"])
 def get_model_metrics():
     """Retourne les métriques de performance du modèle entraîné (depuis reports/metrics.json)."""
@@ -189,9 +179,8 @@ def get_model_metrics():
     return JSONResponse(content=metrics)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # ENDPOINT 6 : Métriques de Drift JSON
-# ─────────────────────────────────────────────────────────────────────────────
 @app.get("/drift-metrics", tags=["Monitoring"])
 def get_drift_metrics():
     """Retourne les métriques de drift au format JSON (depuis reports/drift_metrics.json)."""
@@ -206,5 +195,5 @@ def get_drift_metrics():
     return JSONResponse(content=drift_data)
 
 
-# ── Routes versionnées adossées à MySQL (SQLAlchemy) ────────────────────────
+# Routes versionnées adossées à MySQL (SQLAlchemy)
 app.include_router(v1_router)
