@@ -13,7 +13,7 @@ Toute contribution doit passer la suite de tests (pytest) avant d'être proposé
 ### Rôle et responsabilités
 
 - **Rôle** : QA & Documentation Engineer
-- **Objectif** : Améliorer la robustesse de l'API sans toucher à la logique métier.
+- **Objectif** : Améliorer la robustesse de l'API.
 - **Résultat** : 47 tests passants (8 dans `test_api.py` + 39 dans `test_schemas.py`), couverture de validation complète pour `CreditRequest`.
 
 - **Validation des données** : Intégration d'exemples de requêtes (JSON examples) dans les modèles Pydantic pour améliorer la documentation OpenAPI/Swagger.
