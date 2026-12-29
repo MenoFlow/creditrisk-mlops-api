@@ -49,8 +49,8 @@ class CreditRequest(BaseModel):
 class CreditResponse(BaseModel):
     """Réponse de l'évaluation du risque de crédit."""
     default_probability: float = Field(..., description="Probabilité de défaut de paiement (0.0 à 1.0)")
-    decision: str = Field(..., description="Décision : APPROVED ou REJECTED")
-    risk_level: str = Field(..., description="Niveau de risque : LOW, MEDIUM ou HIGH")
+    decision: Literal["APPROVED", "REJECTED"] = Field(..., description="Décision : APPROVED ou REJECTED")
+    risk_level: Literal["LOW", "MEDIUM", "HIGH"] = Field(..., description="Niveau de risque : LOW, MEDIUM ou HIGH")
     estimated_profit_if_approved: float = Field(..., description="Profit estimé si crédit accordé")
     estimated_loss_if_approved: float = Field(..., description="Perte estimée si défaut")
 
