@@ -1,6 +1,5 @@
 """
 src/predict.py
----------------
 Logique d'inférence isolée et réutilisable par l'API FastAPI.
 - Chargement des artefacts modèle + scaler
 - Preprocessing de la requête entrante
@@ -14,7 +13,7 @@ from typing import Dict, Any
 
 logger = logging.getLogger(__name__)
 
-# ── Mapping des features dans l'ordre attendu par le modèle ──────────────────
+# Mapping des features dans l'ordre attendu par le modèle
 # Ces noms correspondent aux colonnes de data/processed/credit_processed.csv
 # après encodage de data_prep.py (les colonnes catégorielles encodées ont le même nom)
 FEATURE_COLUMNS = [
