@@ -1,11 +1,8 @@
 # 🏦 Credit Risk Scoring & Macroeconomic Drift Monitoring
 
----
-
-> **Projet MLOps — Master 2 Intelligence Artificielle**  
+> Projet MLOps — Master 1 Intelligence Artificielle  
 > Pipeline complet : DVC · Scikit-Learn · XGBoost · MLflow · FastAPI · Evidently AI · Docker · GitHub Actions
 
----
 
 ## 📊 Endpoints de l'API
 
@@ -19,11 +16,8 @@
 | `GET`   | `/drift-metrics` | Résultats JSON du dernier drift |
 
 
----
-
 ## 🏗️ Architecture du Pipeline
 
-```
 Données CSV → DVC → data_prep.py → train.py → MLflow
                                       ↓
                                   model.pkl → FastAPI (predict)
@@ -31,14 +25,10 @@ Données CSV → DVC → data_prep.py → train.py → MLflow
               credit_drifted.csv → drift_monitor.py → Evidently AI Report
                                       ↓
                               GitHub Actions CI/CD → Docker → Déploiement
-```
-
-
----
+                              
 
 ## 📂 Arborescence du Projet
 
-```
 credit-risk-mlops/
 ├── .github/workflows/ci_cd.yml   # CI/CD GitHub Actions
 ├── data/raw/                      # Données (versionnées par DVC)
@@ -54,10 +44,12 @@ credit-risk-mlops/
 │   ├── main.py                    # API FastAPI
 │   └── schemas.py                 # Schémas Pydantic
 ├── tests/                         # Tests unitaires pytest
-├── Dockerfile                     # Containerisation
-├── docker-compose.yml             # Orchestration
-├── dvc.yaml                       # Pipeline DVC
-└── params.yaml                    # Configuration centralisée
-```
-
----
+│   ├── Dockerfile
+│   ├── docker-entrypoint.sh
+│   ├── requirements.txt
+│   ├── requirements-prod.txt
+│   ├── .env.example
+│   ├── render.yaml
+│   ├── alembic.ini
+│   ├── dvc.yaml
+└── └── params.yaml
