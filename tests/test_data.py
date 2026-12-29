@@ -1,6 +1,5 @@
 """
 tests/test_data.py
--------------------
 Tests unitaires : Qualité et intégrité des données.
 """
 import os
