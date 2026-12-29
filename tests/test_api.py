@@ -90,6 +90,18 @@ async def test_predict_endpoint_invalid_age():
 
 
 @pytest.mark.anyio
+async def test_predict_endpoint_missing_field():
+    """POST /predict avec un champ obligatoire manquant doit retourner 422."""
+    incomplete_payload = VALID_PAYLOAD.copy()
+    del incomplete_payload["AMOUNT"]
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as client:
+        response = await client.post("/predict", json=incomplete_payload)
+    assert response.status_code == 422
+
+
+@pytest.mark.anyio
 async def test_metrics_endpoint_when_no_model():
     """GET /metrics sans fichier de métriques doit retourner 404."""
     import os
