@@ -183,7 +183,7 @@ def dataset_rows(
     if max_age is not None and "AGE" in df:
         df = df[df["AGE"] <= max_age]
     total = len(df)
-    chunk = df.iloc[(page - 1) * page_size : page * page_size]
+    chunk = df.iloc[(page - 1) * page_size: page * page_size]
     return {"total": total, "page": page, "page_size": page_size, "rows": chunk.to_dict(orient="records")}
 
 

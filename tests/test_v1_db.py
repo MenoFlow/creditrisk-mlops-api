@@ -17,7 +17,6 @@ from app.db.base import Base
 from app.db.models import DatasetVersion, ModelVersion
 from app.db.session import get_db
 from app.routers.v1.api import router
-from app.services import model_store
 from app.services.drift import compute_drift, psi
 from app.services.scoring import decide
 

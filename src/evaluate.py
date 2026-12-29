@@ -10,15 +10,17 @@ import os
 import logging
 import yaml
 import joblib
-import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")  # Backend sans interface graphique (adapté Docker/CI)
-import matplotlib.pyplot as plt
-import seaborn as sns
-import shap
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, confusion_matrix
+import matplotlib.pyplot as plt  # noqa: E402
+import shap  # noqa: E402
+from sklearn.model_selection import train_test_split  # noqa: E402
+from sklearn.metrics import (  # noqa: E402
+    ConfusionMatrixDisplay,
+    RocCurveDisplay,
+    confusion_matrix,
+)
 
 logging.basicConfig(
     level=logging.INFO,

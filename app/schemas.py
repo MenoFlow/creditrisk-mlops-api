@@ -4,7 +4,7 @@ app/schemas.py
 Schémas Pydantic de validation des requêtes et réponses de l'API FastAPI.
 """
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
+from typing import Optional
 
 
 class CreditRequest(BaseModel):

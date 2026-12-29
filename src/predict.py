@@ -9,7 +9,6 @@ Logique d'inférence isolée et réutilisable par l'API FastAPI.
 import logging
 import joblib
 import numpy as np
-import pandas as pd
 from typing import Dict, Any
 
 logger = logging.getLogger(__name__)

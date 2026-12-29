@@ -137,10 +137,11 @@ async def test_health_endpoint_details():
     assert data["status"] in ["OK", "degraded"]
     assert "version" in data
 
+
 @pytest.mark.anyio
 async def test_predict_invalid_data_types():
     """Tester l'envoi de types invalides (ex: texte à la place d'un nombre)."""
-    invalid_payload = {**VALID_PAYLOAD, "AGE": "vingt-cinq"} 
+    invalid_payload = {**VALID_PAYLOAD, "AGE": "vingt-cinq"}
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post("/predict", json=invalid_payload)
     assert response.status_code == 422

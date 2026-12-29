@@ -2,6 +2,7 @@ import pytest
 from pydantic import ValidationError
 from app.schemas import CreditRequest
 
+
 def test_minimal_payload():
     """Vérifier qu'un payload minimal accepte les valeurs par défaut."""
     payload = {
@@ -21,6 +22,7 @@ def test_minimal_payload():
     obj = CreditRequest(**payload)
     assert obj.NEW_CAR == 0
     assert obj.RADIO_TV == 0
+
 
 def test_alias_population():
     """Vérifier que les alias fonctionnent avec populate_by_name."""
@@ -57,6 +59,8 @@ def test_alias_population():
     ("NUM_DEPENDENTS", 1), ("NUM_DEPENDENTS", 2),
     ("NEW_CAR", 0), ("NEW_CAR", 1)
 ])
+
+
 def test_valid_boundaries(field, value):
     """Tester les bornes valides."""
     base = {
@@ -77,6 +81,8 @@ def test_valid_boundaries(field, value):
     ("NEW_CAR", 2),
     ("RADIO_TV", -1)
 ])
+
+
 def test_invalid_boundaries(field, value):
     """Tester les bornes invalides."""
     base = {
@@ -88,6 +94,7 @@ def test_invalid_boundaries(field, value):
     with pytest.raises(ValidationError):
         CreditRequest(**base)
 
+
 def test_missing_required_fields():
     """Vérifier que l'absence de champs requis lève une erreur."""
     base = {
@@ -98,6 +105,7 @@ def test_missing_required_fields():
     del base["AGE"]
     with pytest.raises(ValidationError):
         CreditRequest(**base)
+
 
 def test_model_dump_alias():
     """Vérifier model_dump avec by_alias=True."""

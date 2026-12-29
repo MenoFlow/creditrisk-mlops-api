@@ -17,10 +17,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 
 from app.schemas import CreditRequest, CreditResponse, DriftResponse, HealthResponse
-from src.predict import CreditRiskPredictor, FEATURE_COLUMNS
+from src.predict import CreditRiskPredictor
 from app.core.config import get_settings
 from app.routers.v1.api import router as v1_router
 from app.services.model_store import store
